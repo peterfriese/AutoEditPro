@@ -1,0 +1,15 @@
+id: palmier-pro
+name: Palmier Pro
+integration: mcp
+mcp_server: palmier-pro
+capabilities:
+  word_transcript: true
+  ripple_delete: true
+  keyframe_crop: true
+  keyframe_transform: true
+  perspective_3d: false
+  direct_4k_export: true
+notes:
+  - "position keyframes use top-left corner of the UNCROPPED bounding box."
+  - "transform.centerX/centerY use the center of the bounding box."
+  - "Pre-render 3D perspective overlays with ffmpeg (ProRes 4444 .mov) since Palmier Pro only supports 2D rotation."

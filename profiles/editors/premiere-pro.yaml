@@ -1,0 +1,13 @@
+id: premiere-pro
+name: Adobe Premiere Pro
+integration: xml
+interchange_format: xmeml
+capabilities:
+  word_transcript: true
+  ripple_delete: true
+  keyframe_crop: true
+  keyframe_transform: true
+  perspective_3d: true
+  direct_4k_export: true
+notes:
+  - "Use XMEML for rough-cut sequence interchange; apply Corner Pin for perspective overlays."

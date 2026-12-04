@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AutoEdit Pro Profile Schema",
+  "type": "object",
+  "required": ["id", "name"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "bundle_extension": { "type": "string" },
+    "metadata_file": { "type": "string" },
+    "integration": { "type": "string", "enum": ["mcp", "mcp_or_fcpxml", "fcpxml", "xml"] },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "word_transcript": { "type": "boolean" },
+        "ripple_delete": { "type": "boolean" },
+        "keyframe_crop": { "type": "boolean" },
+        "keyframe_transform": { "type": "boolean" },
+        "perspective_3d": { "type": "boolean" },
+        "direct_4k_export": { "type": "boolean" }
+      }
+    }
+  }
+}

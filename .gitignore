@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Environment / secrets
+.env
+.env.*
+
+# Local recordings and rendered media
+*.cleanshotvideo/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.m4a

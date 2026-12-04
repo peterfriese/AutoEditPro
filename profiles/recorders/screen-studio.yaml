@@ -1,0 +1,16 @@
+id: screen-studio
+name: Screen Studio
+bundle_extension: .screenstudio
+metadata_file: project.json
+streams:
+  screen:
+    file: recording.mp4
+    mic_audio_stream: "0:a:0"
+    system_audio_stream: "0:a:1"
+  webcam:
+    file: webcam.mp4
+    sync_offset_key: webcamOffsetSeconds
+    notes: "Check whether Screen Studio already baked zoom/cursor keyframes or exports raw streams."
+defaults:
+  fps: 60
+  resolution: "3840x2160"

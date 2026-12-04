@@ -1,0 +1,14 @@
+id: davinci-resolve
+name: DaVinci Resolve
+integration: mcp_or_fcpxml
+interchange_format: fcpxml
+capabilities:
+  word_transcript: false
+  ripple_delete: true
+  keyframe_crop: true
+  keyframe_transform: true
+  perspective_3d: true
+  direct_4k_export: true
+notes:
+  - "Can drive live via Resolve MCP or import FCPXML (v1.9+) generated from a semantic rough cut."
+  - "Supports native DVE / 3D perspective corner-pinning without ffmpeg pre-warping."

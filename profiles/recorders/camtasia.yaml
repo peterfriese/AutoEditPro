@@ -1,0 +1,16 @@
+id: camtasia
+name: Camtasia
+bundle_extension: .tscproj
+metadata_file: project.tscproj
+streams:
+  screen:
+    file: media/screen.trec
+    mic_audio_stream: "0:a:0"
+    system_audio_stream: "0:a:1"
+  webcam:
+    file: media/camera.trec
+    sync_offset_key: null
+    notes: "Export or demux .trec tracks to ProRes/H.264 + WAV/M4A before MCP ingestion if needed."
+defaults:
+  fps: 30
+  resolution: "3840x2160"

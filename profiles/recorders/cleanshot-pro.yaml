@@ -1,0 +1,16 @@
+id: cleanshot-pro
+name: CleanShot Pro
+bundle_extension: .cleanshotvideo
+metadata_file: document.json
+streams:
+  screen:
+    file: video.mov
+    mic_audio_stream: "0:a:0"
+    system_audio_stream: "0:a:1"
+  webcam:
+    file: camera.mov
+    sync_offset_key: cameraTimeOffset
+    notes: "Apply cameraTimeOffset (typically ~-0.3189s / 10 frames at 30fps) to webcam clips from frame 0."
+defaults:
+  fps: 30
+  resolution: "3840x2160"
