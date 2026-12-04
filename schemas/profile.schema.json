@@ -17,7 +17,8 @@
         "keyframe_crop": { "type": "boolean" },
         "keyframe_transform": { "type": "boolean" },
         "perspective_3d": { "type": "boolean" },
-        "direct_4k_export": { "type": "boolean" }
+        "direct_4k_export": { "type": "boolean" },
+        "audio_limiter": { "type": "boolean" }
       }
     }
   }

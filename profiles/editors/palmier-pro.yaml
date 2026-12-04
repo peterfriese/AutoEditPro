@@ -9,7 +9,14 @@ capabilities:
   keyframe_transform: true
   perspective_3d: false
   direct_4k_export: true
+  audio_limiter: false
 notes:
   - "position keyframes use top-left corner of the UNCROPPED bounding box."
   - "transform.centerX/centerY use the center of the bounding box."
-  - "Pre-render 3D perspective overlays with ffmpeg (ProRes 4444 .mov) since Palmier Pro only supports 2D rotation."
+  - "For zero-jump Agent PiP scaling (0.24 <-> 0.19), keyframe BOTH scale and position ([-0.035625, 0.73] <-> [-0.010625, 0.755]) to keep center locked at (0.084375, 0.85), and hold flat at 0.19 across consecutive Agent clips."
+  - "Track index 0 composites on top: place Chapter 1's lower-third plate above V4 (full-screen intro) and Chapters 2+ plates below V4 (PiP stays in front)."
+  - "Batch inspect_media transcriptions to <= 3 concurrent calls and omit `language` on subsequent get_transcript calls to avoid SpeechAnalyzer's 'Too many allocated locales, 5 maximum' error."
+  - "On VFR screen captures (~56fps), add_clips source seconds can round video vs. linked audio by +-1 frame and spill audio onto an extra track; inspect get_timeline immediately and normalize with set_clip_properties(durationFrames=...) + move_clips."
+  - "Pre-render 3D perspective overlays with ffmpeg (ProRes 4444 .mov) since Palmier Pro only supports 2D rotation; zero a ~6px alpha=0 rim before perspective to prevent border-clamp streaks."
+  - "manage_masks ellipse masks do not support radius keyframes; pre-render iris-close outros as transparent ProRes 4444 .mov via ffmpeg geq."
+  - "No built-in audio limiter (apply_effect is visual-only): if qc_export.sh flags True Peak >= -1.0 dBFS, run a lossless-video ffmpeg post-pass (-c:v copy -c:a aac -b:a 256k -ar 48000 -af 'loudnorm=I=-15:TP=-2.2:LRA=11,alimiter=limit=0.84:attack=2:release=50:level=disabled')."
